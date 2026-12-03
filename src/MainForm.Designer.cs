@@ -46,6 +46,10 @@
             this.buttonEdit = new System.Windows.Forms.Button();
             this.textBoxName = new System.Windows.Forms.TextBox();
             this.listBox = new System.Windows.Forms.ListBox();
+            this.checkBoxFullscreen = new System.Windows.Forms.CheckBox();
+            this.labelResolution = new System.Windows.Forms.Label();
+            this.comboBoxResolution = new System.Windows.Forms.ComboBox();
+            this.checkBoxDefaultFullscreen = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -53,7 +57,7 @@
             // checkBoxKeepOpening
             // 
             this.checkBoxKeepOpening.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.checkBoxKeepOpening.Location = new System.Drawing.Point(13, 432);
+            this.checkBoxKeepOpening.Location = new System.Drawing.Point(13, 448);
             this.checkBoxKeepOpening.Margin = new System.Windows.Forms.Padding(4);
             this.checkBoxKeepOpening.Name = "checkBoxKeepOpening";
             this.checkBoxKeepOpening.Size = new System.Drawing.Size(367, 30);
@@ -65,7 +69,7 @@
             // buttonAbout
             // 
             this.buttonAbout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonAbout.Location = new System.Drawing.Point(487, 432);
+            this.buttonAbout.Location = new System.Drawing.Point(487, 448);
             this.buttonAbout.Margin = new System.Windows.Forms.Padding(4);
             this.buttonAbout.Name = "buttonAbout";
             this.buttonAbout.Size = new System.Drawing.Size(100, 28);
@@ -77,7 +81,7 @@
             // buttonConnect
             // 
             this.buttonConnect.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonConnect.Location = new System.Drawing.Point(358, 432);
+            this.buttonConnect.Location = new System.Drawing.Point(358, 448);
             this.buttonConnect.Margin = new System.Windows.Forms.Padding(4);
             this.buttonConnect.Name = "buttonConnect";
             this.buttonConnect.Size = new System.Drawing.Size(121, 28);
@@ -134,7 +138,7 @@
             // buttonNew
             // 
             this.buttonNew.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonNew.Location = new System.Drawing.Point(13, 396);
+            this.buttonNew.Location = new System.Drawing.Point(13, 410);
             this.buttonNew.Margin = new System.Windows.Forms.Padding(4);
             this.buttonNew.Name = "buttonNew";
             this.buttonNew.Size = new System.Drawing.Size(103, 28);
@@ -182,18 +186,52 @@
             this.groupBox1.Controls.Add(this.textBoxUsername);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label4);
+            this.groupBox1.Controls.Add(this.checkBoxFullscreen);
+            this.groupBox1.Controls.Add(this.labelResolution);
+            this.groupBox1.Controls.Add(this.comboBoxResolution);
             this.groupBox1.Location = new System.Drawing.Point(234, 141);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox1.Size = new System.Drawing.Size(353, 190);
+            this.groupBox1.Size = new System.Drawing.Size(353, 260);
             this.groupBox1.TabIndex = 13;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Connection";
             // 
+            // checkBoxFullscreen
+            // 
+            this.checkBoxFullscreen.AutoSize = true;
+            this.checkBoxFullscreen.Location = new System.Drawing.Point(123, 178);
+            this.checkBoxFullscreen.Margin = new System.Windows.Forms.Padding(4);
+            this.checkBoxFullscreen.Name = "checkBoxFullscreen";
+            this.checkBoxFullscreen.Size = new System.Drawing.Size(120, 21);
+            this.checkBoxFullscreen.TabIndex = 13;
+            this.checkBoxFullscreen.Text = "Fullscreen";
+            this.checkBoxFullscreen.UseVisualStyleBackColor = true;
+            this.checkBoxFullscreen.CheckedChanged += new System.EventHandler(this.checkBoxFullscreen_CheckedChanged);
+            // 
+            // labelResolution
+            // 
+            this.labelResolution.Location = new System.Drawing.Point(8, 215);
+            this.labelResolution.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelResolution.Name = "labelResolution";
+            this.labelResolution.Size = new System.Drawing.Size(107, 21);
+            this.labelResolution.TabIndex = 14;
+            this.labelResolution.Text = "Resolution:";
+            // 
+            // comboBoxResolution
+            // 
+            this.comboBoxResolution.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxResolution.FormattingEnabled = true;
+            this.comboBoxResolution.Location = new System.Drawing.Point(123, 212);
+            this.comboBoxResolution.Margin = new System.Windows.Forms.Padding(4);
+            this.comboBoxResolution.Name = "comboBoxResolution";
+            this.comboBoxResolution.Size = new System.Drawing.Size(209, 24);
+            this.comboBoxResolution.TabIndex = 15;
+            // 
             // buttonSave
             // 
-            this.buttonSave.Location = new System.Drawing.Point(232, 339);
+            this.buttonSave.Location = new System.Drawing.Point(232, 410);
             this.buttonSave.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(100, 28);
@@ -205,7 +243,7 @@
             // buttonDelete
             // 
             this.buttonDelete.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonDelete.Location = new System.Drawing.Point(124, 396);
+            this.buttonDelete.Location = new System.Drawing.Point(124, 410);
             this.buttonDelete.Margin = new System.Windows.Forms.Padding(4);
             this.buttonDelete.Name = "buttonDelete";
             this.buttonDelete.Size = new System.Drawing.Size(100, 28);
@@ -217,7 +255,7 @@
             // buttonOptions
             // 
             this.buttonOptions.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonOptions.Location = new System.Drawing.Point(487, 339);
+            this.buttonOptions.Location = new System.Drawing.Point(487, 410);
             this.buttonOptions.Margin = new System.Windows.Forms.Padding(4);
             this.buttonOptions.Name = "buttonOptions";
             this.buttonOptions.Size = new System.Drawing.Size(100, 28);
@@ -228,7 +266,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::rdp_portal.Properties.Resources.banner;
+            this.pictureBox1.Image = global::rdp_portal.Resources.Banner;
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(0);
             this.pictureBox1.Name = "pictureBox1";
@@ -239,7 +277,7 @@
             // 
             // buttonCancel
             // 
-            this.buttonCancel.Location = new System.Drawing.Point(340, 339);
+            this.buttonCancel.Location = new System.Drawing.Point(340, 410);
             this.buttonCancel.Margin = new System.Windows.Forms.Padding(4);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(100, 28);
@@ -250,7 +288,7 @@
             // 
             // buttonEdit
             // 
-            this.buttonEdit.Location = new System.Drawing.Point(232, 339);
+            this.buttonEdit.Location = new System.Drawing.Point(232, 410);
             this.buttonEdit.Margin = new System.Windows.Forms.Padding(4);
             this.buttonEdit.Name = "buttonEdit";
             this.buttonEdit.Size = new System.Drawing.Size(100, 28);
@@ -282,6 +320,19 @@
             this.listBox.Size = new System.Drawing.Size(211, 276);
             this.listBox.TabIndex = 0;
             this.listBox.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.listBox_DrawItem);
+            // 
+            // checkBoxDefaultFullscreen
+            // 
+            this.checkBoxDefaultFullscreen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.checkBoxDefaultFullscreen.AutoSize = true;
+            this.checkBoxDefaultFullscreen.Location = new System.Drawing.Point(13, 480);
+            this.checkBoxDefaultFullscreen.Margin = new System.Windows.Forms.Padding(4);
+            this.checkBoxDefaultFullscreen.Name = "checkBoxDefaultFullscreen";
+            this.checkBoxDefaultFullscreen.Size = new System.Drawing.Size(380, 21);
+            this.checkBoxDefaultFullscreen.TabIndex = 20;
+            this.checkBoxDefaultFullscreen.Text = "Use fullscreen for new connections";
+            this.checkBoxDefaultFullscreen.UseVisualStyleBackColor = true;
+            this.checkBoxDefaultFullscreen.CheckedChanged += new System.EventHandler(this.checkBoxDefaultFullscreen_CheckedChanged);
             this.listBox.SelectedValueChanged += new System.EventHandler(this.listBox_SelectedValueChanged);
             this.listBox.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listBox_MouseDoubleClick);
             // 
@@ -290,7 +341,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(600, 473);
+            this.ClientSize = new System.Drawing.Size(600, 540);
+            this.Controls.Add(this.checkBoxDefaultFullscreen);
             this.Controls.Add(this.textBoxName);
             this.Controls.Add(this.buttonEdit);
             this.Controls.Add(this.buttonCancel);
@@ -304,12 +356,12 @@
             this.Controls.Add(this.buttonAbout);
             this.Controls.Add(this.checkBoxKeepOpening);
             this.Controls.Add(this.listBox);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::rdp_portal.Resources.Icon;
             this.Location = new System.Drawing.Point(15, 15);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(618, 5528);
-            this.MinimumSize = new System.Drawing.Size(618, 520);
+            this.MinimumSize = new System.Drawing.Size(618, 587);
             this.Name = "MainForm";
             this.Text = "RDP Portal";
             this.Load += new System.EventHandler(this.MainForm_Load);
@@ -354,6 +406,11 @@
         private System.Windows.Forms.Button buttonAbout;
 
         private System.Windows.Forms.CheckBox checkBoxKeepOpening;
+
+        private System.Windows.Forms.CheckBox checkBoxFullscreen;
+        private System.Windows.Forms.Label labelResolution;
+        private System.Windows.Forms.ComboBox comboBoxResolution;
+        private System.Windows.Forms.CheckBox checkBoxDefaultFullscreen;
 
         #endregion
     }

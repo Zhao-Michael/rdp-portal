@@ -40,6 +40,11 @@ namespace RDP_Portal {
 
         public bool KeepOpening { get; set; } = true;
 
+        /**
+         * Display mode of newly created profiles
+         */
+        public bool DefaultFullscreen { get; set; } = true;
+
         public void Save() {
             var json = JsonConvert.SerializeObject(this, Formatting.Indented);
             File.WriteAllText(filename, json);

@@ -16,12 +16,33 @@ namespace RDP_Portal {
         private bool _editMode = false;
         private Profile selectedProfile = null;
 
+        private class ResolutionOption {
+            public int Width;
+            public int Height;
+
+            public override string ToString() {
+                return Width + " x " + Height;
+            }
+        }
+
+        private static readonly (int width, int height)[] PresetResolutions = {
+            (800, 600), (1024, 768), (1280, 720), (1280, 1024), (1366, 768),
+            (1440, 900), (1600, 900), (1680, 1050), (1920, 1080), (1920, 1200),
+            (2560, 1080), (2560, 1440), (3840, 2160),
+        };
+
+        private readonly List<ResolutionOption> _resolutionOptions = new List<ResolutionOption>();
+
         public MainForm() {
             InitializeComponent();
             _config = Config.GetConfig();
         }
         
         private void MainForm_Load(object sender, EventArgs e) {
+            foreach (var preset in PresetResolutions) {
+                _resolutionOptions.Add(new ResolutionOption { Width = preset.width, Height = preset.height });
+            }
+
             listBox.DataSource = _config.Profiles;
 
             if (_config.Profiles.Count == 0) {
@@ -29,11 +50,15 @@ namespace RDP_Portal {
             }
 
             checkBoxKeepOpening.Checked = _config.KeepOpening;
+            checkBoxDefaultFullscreen.Checked = _config.DefaultFullscreen;
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool EditMode {
             get => _editMode;
             set {
+                _editMode = value;
+
                 buttonEdit.Visible = !value;
                 buttonSave.Visible = value;
                 buttonCancel.Visible = value;
@@ -46,12 +71,24 @@ namespace RDP_Portal {
                 textBoxUsername.Enabled = value;
                 textBoxPassword.Enabled = value;
                 textBoxDomain.Enabled = value;
+
+                checkBoxFullscreen.Enabled = value;
+                labelResolution.Enabled = value;
+                UpdateResolutionEnabled();
             }
+        }
+
+        /**
+         * The resolution is only used in windowed mode
+         */
+        private void UpdateResolutionEnabled() {
+            comboBoxResolution.Enabled = _editMode && !checkBoxFullscreen.Checked;
         }
 
         private void AddNewProfile() {
             var profile = new Profile();
             profile.JustAdded = true;
+            profile.Fullscreen = _config.DefaultFullscreen;
             _config.Profiles.Add(profile);
             listBox.SelectedIndex = _config.Profiles.Count - 1;
         }
@@ -128,6 +165,33 @@ namespace RDP_Portal {
             textBoxUsername.Text = profile.Username ;
             textBoxPassword.Text = profile.Password;
             textBoxDomain.Text = profile.Domain;
+
+            SelectResolution(profile);
+
+            // Setting Checked fires CheckedChanged, which only enables/disables
+            // the resolution combo. The profile itself is updated on Save.
+            checkBoxFullscreen.Checked = profile.Fullscreen;
+            UpdateResolutionEnabled();
+        }
+
+        private void SelectResolution(Profile profile) {
+            var option = _resolutionOptions.Find(o => o.Width == profile.Width && o.Height == profile.Height);
+
+            // Keep the custom resolution of the .rdp file visible in the list
+            if (option == null) {
+                option = new ResolutionOption { Width = profile.Width, Height = profile.Height };
+                _resolutionOptions.Add(option);
+                _resolutionOptions.Sort((a, b) => {
+                    if (a.Width != b.Width) {
+                        return a.Width.CompareTo(b.Width);
+                    }
+                    return a.Height.CompareTo(b.Height);
+                });
+            }
+
+            comboBoxResolution.DataSource = null;
+            comboBoxResolution.DataSource = _resolutionOptions;
+            comboBoxResolution.SelectedItem = option;
         }
 
         private void buttonEdit_Click(object sender, EventArgs e) {
@@ -181,6 +245,12 @@ namespace RDP_Portal {
             profile.Username = textBoxUsername.Text;
             profile.Password = textBoxPassword.Text;
             profile.Domain = textBoxDomain.Text;
+            profile.Fullscreen = checkBoxFullscreen.Checked;
+
+            if (comboBoxResolution.SelectedItem is ResolutionOption option) {
+                profile.Width = option.Width;
+                profile.Height = option.Height;
+            }
 
             profile.PrepareRdpFile();
 
@@ -195,6 +265,16 @@ namespace RDP_Portal {
         private void checkBoxKeepOpening_CheckedChanged(object sender, EventArgs e) {
             _config.KeepOpening = checkBoxKeepOpening.Checked;
             _config.Save();
+        }
+
+        private void checkBoxDefaultFullscreen_CheckedChanged(object sender, EventArgs e) {
+            _config.DefaultFullscreen = checkBoxDefaultFullscreen.Checked;
+            _config.Save();
+        }
+
+        private void checkBoxFullscreen_CheckedChanged(object sender, EventArgs e) {
+            // The profile is only updated on Save, like the other fields
+            UpdateResolutionEnabled();
         }
 
         private void buttonAbout_Click(object sender, EventArgs e) {
@@ -223,7 +303,7 @@ namespace RDP_Portal {
             var rect = new Rectangle(e.Bounds.X + iconMargin, e.Bounds.Y, iconWidth, iconWidth);
             //assuming the icon is already added to project resources
 
-            e.Graphics.DrawIcon(rdp_portal.Properties.Resources.icon, rect);
+            e.Graphics.DrawIcon(rdp_portal.Resources.Icon, rect);
 
             var profile = (Profile)listBox.Items[e.Index];
 
