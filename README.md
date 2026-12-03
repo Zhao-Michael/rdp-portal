@@ -13,6 +13,7 @@ With RDP Portal, it is possible to save password and use it on any other Windows
 ## ⭐ Features
 - Portable
 - Backup-able Saved Passwords
+- Fullscreen by default (per-connection screen mode and resolution)
 - Same user experience while connected to your remote desktop.
 - The workflow is similar to WinSCP or HeidiSQL
 
@@ -27,9 +28,16 @@ https://github.com/louislam/rdp-portal/releases/latest
 
 > RDP Portal is a portable application, you just need to backup the folder.
 
-2. How to config more settings like screen resolution?
+2. How to use fullscreen, or another screen resolution?
+
+> Tick `Fullscreen` when editing a connection: the remote desktop fills the whole screen of the PC you are sitting in (the resolution of the .rdp file is then ignored, so your list stays portable between PCs with different monitors).
+> Untick it to pick a fixed resolution from the `Resolution` list.
+> The `Use fullscreen for new connections` checkbox at the bottom changes the default for connections you create later.
+
+2. How to config more settings like screen resolution (experience, local resources, ...)?
 
 > You can click `Options` in RDP Portal, it will open the original Remote Desktop Connection application. You can set anything there, but you have to click `Save` at the end. Don't click `Connect`.
+> Note that `screen mode id`, `desktopwidth`, `desktopheight` and `winposstr` are rewritten from the RDP Portal fields every time you press `Save`, so set those in RDP Portal, not in `Options`.
 
 <img src="https://user-images.githubusercontent.com/1336778/198681115-c3ccb823-43b8-480a-b81c-ff32d5d117ae.png" width=600 />
 
@@ -40,6 +48,31 @@ https://github.com/louislam/rdp-portal/releases/latest
 
 ## Development
 
-- IDE: Rider
-- .NET Framework 4.7.2
-- Windows Form
+- IDE: Rider, or Visual Studio 2022 17.14+
+- SDK: `.NET 10` (`net10.0-windows`, Windows Forms)
+- Build: `dotnet build`
+- Run: `dotnet run`
+
+### Releases
+
+```shell
+dotnet publish -c Release
+```
+
+This produces a **single** `RDP-Portal.exe` in `bin\Release\net10.0-windows\win-x64\publish\`.
+It does not bundle .NET, so the target PC needs the **Microsoft .NET Desktop Runtime 10 (x64)**
+— the same kind of requirement the 1.0.x build had with the .NET Framework.
+
+Portable release, nothing to install on the target PC (one ~100 MB executable):
+
+```shell
+dotnet publish -c Release -p:SelfContained=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+```
+
+## Migration notes (1.0.x .NET Framework → 1.1 .NET 10)
+
+- `config.json` and `rdp-files\` are read as-is, no conversion needed. On the first `Save`/`Connect`, each `.rdp` file is rewritten with the display settings of its profile.
+- The old `Properties/Resources.resx` stored the pictures as `ResXFileRef` and the form icons as `BinaryFormatter` payloads, which .NET cannot read. `Resources\icon.ico` and `Resources\banner.png` are now embedded as raw files and loaded by `src/Resources.cs`.
+- High DPI is set with `Application.SetHighDpiMode(PerMonitorV2)` (the WinForms SDK of .NET 10 strips `dpiAware` from `app.manifest`).
+- The default WinForms font of .NET (`Segoe UI 9pt`) would rescale the designer layout, so `Program.cs` keeps the old `Microsoft Sans Serif 8.25pt` and the window looks exactly like the 1.0.x build.
+- The assembly is no longer signed (`Costura.Fody` and the signing key are gone, `PublishSingleFile` replaces Costura).

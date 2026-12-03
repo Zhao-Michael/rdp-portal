@@ -1,5 +1,8 @@
 bin/
 obj/
 /packages/
+/.vs/
+/artifacts/
+/rdp-portal.csproj.user
 riderModule.iml
 /_ReSharper.Caches/
