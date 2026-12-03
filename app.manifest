@@ -35,4 +35,24 @@
             <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
         </windowsSettings>
     </application>
+
+    <!--
+      Visual styles for the native dialogs.
+
+      WPF's MessageBox.Show() is the user32 MessageBox(), and its buttons are
+      common controls: without the Common-Controls 6.0 dependency they are drawn
+      the Windows Classic way. The WinForms SDK put this dependency in the
+      manifest by itself, the WPF SDK does not.
+    -->
+    <dependency>
+        <dependentAssembly>
+            <assemblyIdentity
+                type="win32"
+                name="Microsoft.Windows.Common-Controls"
+                version="6.0.0.0"
+                processorArchitecture="*"
+                publicKeyToken="6595b64144ccf1df"
+                language="*" />
+        </dependentAssembly>
+    </dependency>
 </assembly>
