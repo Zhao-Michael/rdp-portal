@@ -4,5 +4,7 @@ obj/
 /.vs/
 /artifacts/
 /rdp-portal.csproj.user
+# per-user IDE/publish state: *.csproj.user, *.pubxml.user
+*.user
 riderModule.iml
 /_ReSharper.Caches/
