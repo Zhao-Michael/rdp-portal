@@ -2,7 +2,7 @@
 
 A slightly smarter and simple Remote Desktop manager for Windows.
 
-<img src="https://user-images.githubusercontent.com/1336778/198676751-f4e21e04-ee22-4418-a28c-c2f0704b6764.png" width="600" />
+<img src="assets/screenshot.png" width="600" />
 
 ## Why RDP Portal?
 
