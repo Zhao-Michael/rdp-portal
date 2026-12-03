@@ -33,6 +33,21 @@ namespace RDP_Portal {
 
         private readonly List<ResolutionOption> _resolutionOptions = new List<ResolutionOption>();
 
+        /**
+         * config.json "Language" values shown in the combo box
+         */
+        private class LanguageOption {
+            public string Value;
+            public string Display;
+
+            public override string ToString() {
+                return Display;
+            }
+        }
+
+        private readonly List<LanguageOption> _languageOptions = new List<LanguageOption>();
+        private bool _loadingLanguage = false;
+
         public MainForm() {
             InitializeComponent();
             _config = Config.GetConfig();
@@ -51,6 +66,23 @@ namespace RDP_Portal {
 
             checkBoxKeepOpening.Checked = _config.KeepOpening;
             checkBoxDefaultFullscreen.Checked = _config.DefaultFullscreen;
+
+            SetupLanguages();
+        }
+
+        private void SetupLanguages() {
+            _languageOptions.Clear();
+            _languageOptions.Add(new LanguageOption { Value = Strings.Auto, Display = Strings.LanguageAuto });
+            _languageOptions.Add(new LanguageOption { Value = Strings.English, Display = Strings.LanguageEnglish });
+            _languageOptions.Add(new LanguageOption { Value = Strings.Chinese, Display = Strings.LanguageChinese });
+
+            var option = _languageOptions.Find(o => o.Value == _config.Language) ?? _languageOptions[0];
+
+            _loadingLanguage = true;
+            comboBoxLanguage.DataSource = null;
+            comboBoxLanguage.DataSource = _languageOptions;
+            comboBoxLanguage.SelectedItem = option;
+            _loadingLanguage = false;
         }
 
         [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
@@ -105,7 +137,7 @@ namespace RDP_Portal {
                 var exeProcess = Process.Start(startInfo) ?? throw new InvalidOperationException();
                 exeProcess.WaitForExit();
             } catch (Exception ex) {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(Strings.MstscFailed(ex.Message), Strings.Error);
             }
         }
 
@@ -114,7 +146,7 @@ namespace RDP_Portal {
             var profile = GetSelectedProfile();
 
             if (String.IsNullOrWhiteSpace(profile.Computer) || String.IsNullOrWhiteSpace(profile.Computer)) {
-                MessageBox.Show("Invalid connection");
+                MessageBox.Show(Strings.InvalidConnection, Strings.Error);
                 return;
             }
 
@@ -136,7 +168,7 @@ namespace RDP_Portal {
                 }
 
             } catch (Exception ex) {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(Strings.MstscFailed(ex.Message), Strings.Error);
             }
         }
 
@@ -217,8 +249,8 @@ namespace RDP_Portal {
         private void buttonDelete_Click(object sender, EventArgs e) {
             // show confirm dialog
             var confirmResult = MessageBox.Show(
-                "Are you sure to delete this profile?",
-                "Confirm",
+                Strings.DeleteProfileConfirm,
+                Strings.Confirm,
                 MessageBoxButtons.YesNo);
 
             // if confirm delete
@@ -275,6 +307,21 @@ namespace RDP_Portal {
         private void checkBoxFullscreen_CheckedChanged(object sender, EventArgs e) {
             // The profile is only updated on Save, like the other fields
             UpdateResolutionEnabled();
+        }
+
+        private void comboBoxLanguage_SelectedIndexChanged(object sender, EventArgs e) {
+            if (_loadingLanguage || !(comboBoxLanguage.SelectedItem is LanguageOption option)) {
+                return;
+            }
+
+            if (option.Value == _config.Language) {
+                return;
+            }
+
+            _config.Language = option.Value;
+            _config.Save();
+
+            MessageBox.Show(Strings.RestartRequired, Strings.Confirm);
         }
 
         private void buttonAbout_Click(object sender, EventArgs e) {

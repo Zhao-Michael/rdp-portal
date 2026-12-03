@@ -20,7 +20,7 @@ namespace RDP_Portal {
             System.Diagnostics.FileVersionInfo fvi = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
             string version = fvi.FileVersion;
 
-            labelName.Text = "RDP Portal v" + version;
+            labelName.Text = Strings.AboutVersion(version);
         }
 
         private void buttonOK_Click(object sender, EventArgs e) {

@@ -16,7 +16,8 @@
     <Deterministic>true</Deterministic>
     <SignAssembly>false</SignAssembly>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en;zh-CN</SatelliteResourceLanguages>
 
     <!-- Assembly metadata, was Properties/AssemblyInfo.cs -->
     <Version>1.1.0</Version>

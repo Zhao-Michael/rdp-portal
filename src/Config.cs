@@ -45,6 +45,11 @@ namespace RDP_Portal {
          */
         public bool DefaultFullscreen { get; set; } = true;
 
+        /**
+         * "auto" (Windows display language), "en" or "zh-CN"
+         */
+        public string Language { get; set; } = Strings.Auto;
+
         public void Save() {
             var json = JsonConvert.SerializeObject(this, Formatting.Indented);
             File.WriteAllText(filename, json);

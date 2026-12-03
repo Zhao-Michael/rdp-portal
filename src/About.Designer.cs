@@ -57,7 +57,7 @@ namespace RDP_Portal {
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(301, 23);
             this.label2.TabIndex = 2;
-            this.label2.Text = "By Louis Lam";
+            this.label2.Text = Strings.ByLouisLam;
             // 
             // buttonOK
             // 
@@ -65,7 +65,7 @@ namespace RDP_Portal {
             this.buttonOK.Name = "buttonOK";
             this.buttonOK.Size = new System.Drawing.Size(75, 23);
             this.buttonOK.TabIndex = 3;
-            this.buttonOK.Text = "OK";
+            this.buttonOK.Text = Strings.OK;
             this.buttonOK.UseVisualStyleBackColor = true;
             this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
             // 
@@ -85,7 +85,7 @@ namespace RDP_Portal {
             this.Name = "About";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "About";
+            this.Text = Strings.About;
             this.Load += new System.EventHandler(this.About_Load);
             this.ResumeLayout(false);
         }

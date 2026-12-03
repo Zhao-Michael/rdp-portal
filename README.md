@@ -14,6 +14,7 @@ With RDP Portal, it is possible to save password and use it on any other Windows
 - Portable
 - Backup-able Saved Passwords
 - Fullscreen by default (per-connection screen mode and resolution)
+- English and 简体中文 interface (follows Windows, switchable in the app)
 - Same user experience while connected to your remote desktop.
 - The workflow is similar to WinSCP or HeidiSQL
 
@@ -34,7 +35,12 @@ https://github.com/louislam/rdp-portal/releases/latest
 > Untick it to pick a fixed resolution from the `Resolution` list.
 > The `Use fullscreen for new connections` checkbox at the bottom changes the default for connections you create later.
 
-2. How to config more settings like screen resolution (experience, local resources, ...)?
+2. How to switch the language?
+
+> Use the `Language` combo box at the bottom right: `Auto` follows the Windows display language, `English` and `简体中文` force one. The change is applied after a restart.
+> Add a language by copying `Properties/Strings.resx` to `Strings.<culture>.resx` and translating the values, no code change is needed for a language that only needs new strings.
+
+3. How to config more settings like screen resolution (experience, local resources, ...)?
 
 > You can click `Options` in RDP Portal, it will open the original Remote Desktop Connection application. You can set anything there, but you have to click `Save` at the end. Don't click `Connect`.
 > Note that `screen mode id`, `desktopwidth`, `desktopheight` and `winposstr` are rewritten from the RDP Portal fields every time you press `Save`, so set those in RDP Portal, not in `Options`.
@@ -49,7 +55,9 @@ https://github.com/louislam/rdp-portal/releases/latest
 ## Development
 
 - IDE: Rider, or Visual Studio 2022 17.14+
-- SDK: `.NET 10` (`net10.0-windows`, Windows Forms)
+- SDK: `.NET 10` (`net10.0-windows`, Windows Forms). `global.json` pins the SDK to 10.x on purpose:
+  with the .NET 11 preview SDK the `GenerateBundle` task fails (MSB4018) while putting the
+  `zh-CN` satellite assembly into the single-file app, so keep that file.
 - Build: `dotnet build`
 - Run: `dotnet run`
 

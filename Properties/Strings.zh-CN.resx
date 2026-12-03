@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Connection group -->
+  <data name="Connection"><value>连接设置</value></data>
+  <data name="Computer"><value>计算机:</value></data>
+  <data name="UserName"><value>用户名:</value></data>
+  <data name="Password"><value>密码:</value></data>
+  <data name="Domain"><value>域:</value></data>
+
+  <!-- Display -->
+  <data name="Fullscreen"><value>全屏</value></data>
+  <data name="Resolution"><value>分辨率:</value></data>
+  <data name="UseFullscreenNew"><value>新建连接默认使用全屏</value></data>
+
+  <!-- Buttons and boxes -->
+  <data name="New"><value>新建</value></data>
+  <data name="Delete"><value>删除</value></data>
+  <data name="Edit"><value>编辑</value></data>
+  <data name="Save"><value>保存</value></data>
+  <data name="Cancel"><value>取消</value></data>
+  <data name="Options"><value>选项</value></data>
+  <data name="Connect"><value>连接</value></data>
+  <data name="About"><value>关于</value></data>
+  <data name="OK"><value>确定</value></data>
+  <data name="KeepOpening"><value>连接后不关闭 RDP Portal</value></data>
+  <data name="Language"><value>语言:</value></data>
+  <data name="LanguageAuto"><value>自动</value></data>
+  <data name="LanguageEnglish"><value>English</value></data>
+  <data name="LanguageChinese"><value>简体中文</value></data>
+
+  <!-- About box -->
+  <data name="ByLouisLam"><value>作者 Louis Lam</value></data>
+  <data name="AboutVersionFormat"><value>RDP Portal v{0}</value></data>
+
+  <!-- Messages -->
+  <data name="NewProfile"><value>&lt;新建连接&gt;</value></data>
+  <data name="Confirm"><value>确认</value></data>
+  <data name="Error"><value>错误</value></data>
+  <data name="DeleteProfileConfirm"><value>确定要删除这个连接吗？</value></data>
+  <data name="InvalidConnection"><value>连接信息无效</value></data>
+  <data name="MstscFailedFormat"><value>无法启动远程桌面连接：{0}</value></data>
+  <data name="RestartRequired"><value>切换语言需要重启 RDP Portal。</value></data>
+</root>

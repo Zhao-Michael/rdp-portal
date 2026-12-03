@@ -11,6 +11,10 @@ namespace RDP_Portal {
         /// </summary>
         [STAThread]
         static void Main() {
+            // The language must be set before the first form is created, the
+            // designer files read Strings.* while InitializeComponent() runs.
+            Strings.ApplyLanguage(Config.GetConfig().Language);
+
             // The .NET Framework build had dpiAware/dpiAwareness in app.manifest;
             // the WinForms SDK of .NET 10 wants this API call instead.
             Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);

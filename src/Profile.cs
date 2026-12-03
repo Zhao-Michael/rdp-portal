@@ -25,7 +25,7 @@ namespace RDP_Portal {
         public string Name {
             get {
                 if (_name == "") {
-                    return "<New Profile>";
+                    return Strings.NewProfile;
                 }
                 return _name;
             }

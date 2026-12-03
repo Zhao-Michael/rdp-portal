@@ -50,6 +50,8 @@
             this.labelResolution = new System.Windows.Forms.Label();
             this.comboBoxResolution = new System.Windows.Forms.ComboBox();
             this.checkBoxDefaultFullscreen = new System.Windows.Forms.CheckBox();
+            this.labelLanguage = new System.Windows.Forms.Label();
+            this.comboBoxLanguage = new System.Windows.Forms.ComboBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -62,7 +64,7 @@
             this.checkBoxKeepOpening.Name = "checkBoxKeepOpening";
             this.checkBoxKeepOpening.Size = new System.Drawing.Size(367, 30);
             this.checkBoxKeepOpening.TabIndex = 1;
-            this.checkBoxKeepOpening.Text = "Keep opening RDP Portal";
+            this.checkBoxKeepOpening.Text = Strings.KeepOpening;
             this.checkBoxKeepOpening.UseVisualStyleBackColor = true;
             this.checkBoxKeepOpening.CheckedChanged += new System.EventHandler(this.checkBoxKeepOpening_CheckedChanged);
             // 
@@ -74,7 +76,7 @@
             this.buttonAbout.Name = "buttonAbout";
             this.buttonAbout.Size = new System.Drawing.Size(100, 28);
             this.buttonAbout.TabIndex = 2;
-            this.buttonAbout.Text = "About";
+            this.buttonAbout.Text = Strings.About;
             this.buttonAbout.UseVisualStyleBackColor = true;
             this.buttonAbout.Click += new System.EventHandler(this.buttonAbout_Click);
             // 
@@ -86,7 +88,7 @@
             this.buttonConnect.Name = "buttonConnect";
             this.buttonConnect.Size = new System.Drawing.Size(121, 28);
             this.buttonConnect.TabIndex = 3;
-            this.buttonConnect.Text = "Connect";
+            this.buttonConnect.Text = Strings.Connect;
             this.buttonConnect.UseVisualStyleBackColor = true;
             this.buttonConnect.Click += new System.EventHandler(this.buttonConnect_Click);
             // 
@@ -106,7 +108,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(107, 21);
             this.label1.TabIndex = 5;
-            this.label1.Text = "Computer:";
+            this.label1.Text = Strings.Computer;
             // 
             // label2
             // 
@@ -115,7 +117,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(108, 23);
             this.label2.TabIndex = 6;
-            this.label2.Text = "User name:";
+            this.label2.Text = Strings.UserName;
             // 
             // label3
             // 
@@ -124,7 +126,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(108, 23);
             this.label3.TabIndex = 7;
-            this.label3.Text = "Password:";
+            this.label3.Text = Strings.Password;
             // 
             // label4
             // 
@@ -133,7 +135,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(108, 23);
             this.label4.TabIndex = 8;
-            this.label4.Text = "Domain:";
+            this.label4.Text = Strings.Domain;
             // 
             // buttonNew
             // 
@@ -143,7 +145,7 @@
             this.buttonNew.Name = "buttonNew";
             this.buttonNew.Size = new System.Drawing.Size(103, 28);
             this.buttonNew.TabIndex = 9;
-            this.buttonNew.Text = "New";
+            this.buttonNew.Text = Strings.New;
             this.buttonNew.UseVisualStyleBackColor = true;
             this.buttonNew.Click += new System.EventHandler(this.buttonNew_Click);
             // 
@@ -196,7 +198,7 @@
             this.groupBox1.Size = new System.Drawing.Size(353, 260);
             this.groupBox1.TabIndex = 13;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Connection";
+            this.groupBox1.Text = Strings.Connection;
             // 
             // checkBoxFullscreen
             // 
@@ -206,7 +208,7 @@
             this.checkBoxFullscreen.Name = "checkBoxFullscreen";
             this.checkBoxFullscreen.Size = new System.Drawing.Size(120, 21);
             this.checkBoxFullscreen.TabIndex = 13;
-            this.checkBoxFullscreen.Text = "Fullscreen";
+            this.checkBoxFullscreen.Text = Strings.Fullscreen;
             this.checkBoxFullscreen.UseVisualStyleBackColor = true;
             this.checkBoxFullscreen.CheckedChanged += new System.EventHandler(this.checkBoxFullscreen_CheckedChanged);
             // 
@@ -217,7 +219,7 @@
             this.labelResolution.Name = "labelResolution";
             this.labelResolution.Size = new System.Drawing.Size(107, 21);
             this.labelResolution.TabIndex = 14;
-            this.labelResolution.Text = "Resolution:";
+            this.labelResolution.Text = Strings.Resolution;
             // 
             // comboBoxResolution
             // 
@@ -236,7 +238,7 @@
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(100, 28);
             this.buttonSave.TabIndex = 14;
-            this.buttonSave.Text = "Save";
+            this.buttonSave.Text = Strings.Save;
             this.buttonSave.UseVisualStyleBackColor = true;
             this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
@@ -248,7 +250,7 @@
             this.buttonDelete.Name = "buttonDelete";
             this.buttonDelete.Size = new System.Drawing.Size(100, 28);
             this.buttonDelete.TabIndex = 15;
-            this.buttonDelete.Text = "Delete";
+            this.buttonDelete.Text = Strings.Delete;
             this.buttonDelete.UseVisualStyleBackColor = true;
             this.buttonDelete.Click += new System.EventHandler(this.buttonDelete_Click);
             // 
@@ -260,7 +262,7 @@
             this.buttonOptions.Name = "buttonOptions";
             this.buttonOptions.Size = new System.Drawing.Size(100, 28);
             this.buttonOptions.TabIndex = 16;
-            this.buttonOptions.Text = "Options";
+            this.buttonOptions.Text = Strings.Options;
             this.buttonOptions.UseVisualStyleBackColor = true;
             this.buttonOptions.Click += new System.EventHandler(this.buttonMoreOptions_Click);
             // 
@@ -282,7 +284,7 @@
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(100, 28);
             this.buttonCancel.TabIndex = 18;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = Strings.Cancel;
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -293,7 +295,7 @@
             this.buttonEdit.Name = "buttonEdit";
             this.buttonEdit.Size = new System.Drawing.Size(100, 28);
             this.buttonEdit.TabIndex = 19;
-            this.buttonEdit.Text = "Edit";
+            this.buttonEdit.Text = Strings.Edit;
             this.buttonEdit.UseVisualStyleBackColor = true;
             this.buttonEdit.Click += new System.EventHandler(this.buttonEdit_Click);
             // 
@@ -330,9 +332,31 @@
             this.checkBoxDefaultFullscreen.Name = "checkBoxDefaultFullscreen";
             this.checkBoxDefaultFullscreen.Size = new System.Drawing.Size(380, 21);
             this.checkBoxDefaultFullscreen.TabIndex = 20;
-            this.checkBoxDefaultFullscreen.Text = "Use fullscreen for new connections";
+            this.checkBoxDefaultFullscreen.Text = Strings.UseFullscreenNew;
             this.checkBoxDefaultFullscreen.UseVisualStyleBackColor = true;
             this.checkBoxDefaultFullscreen.CheckedChanged += new System.EventHandler(this.checkBoxDefaultFullscreen_CheckedChanged);
+            // 
+            // labelLanguage
+            // 
+            this.labelLanguage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelLanguage.Location = new System.Drawing.Point(372, 483);
+            this.labelLanguage.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelLanguage.Name = "labelLanguage";
+            this.labelLanguage.Size = new System.Drawing.Size(90, 21);
+            this.labelLanguage.TabIndex = 21;
+            this.labelLanguage.Text = Strings.Language;
+            // 
+            // comboBoxLanguage
+            // 
+            this.comboBoxLanguage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboBoxLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxLanguage.FormattingEnabled = true;
+            this.comboBoxLanguage.Location = new System.Drawing.Point(466, 480);
+            this.comboBoxLanguage.Margin = new System.Windows.Forms.Padding(4);
+            this.comboBoxLanguage.Name = "comboBoxLanguage";
+            this.comboBoxLanguage.Size = new System.Drawing.Size(121, 24);
+            this.comboBoxLanguage.TabIndex = 22;
+            this.comboBoxLanguage.SelectedIndexChanged += new System.EventHandler(this.comboBoxLanguage_SelectedIndexChanged);
             this.listBox.SelectedValueChanged += new System.EventHandler(this.listBox_SelectedValueChanged);
             this.listBox.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listBox_MouseDoubleClick);
             // 
@@ -342,6 +366,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.ClientSize = new System.Drawing.Size(600, 540);
+            this.Controls.Add(this.labelLanguage);
+            this.Controls.Add(this.comboBoxLanguage);
             this.Controls.Add(this.checkBoxDefaultFullscreen);
             this.Controls.Add(this.textBoxName);
             this.Controls.Add(this.buttonEdit);
@@ -411,6 +437,9 @@
         private System.Windows.Forms.Label labelResolution;
         private System.Windows.Forms.ComboBox comboBoxResolution;
         private System.Windows.Forms.CheckBox checkBoxDefaultFullscreen;
+
+        private System.Windows.Forms.Label labelLanguage;
+        private System.Windows.Forms.ComboBox comboBoxLanguage;
 
         #endregion
     }
