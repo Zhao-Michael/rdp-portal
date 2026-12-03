@@ -1,48 +1,213 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
 
-  <!-- Connection group -->
-  <data name="Connection"><value>连接设置</value></data>
-  <data name="Computer"><value>计算机:</value></data>
-  <data name="UserName"><value>用户名:</value></data>
-  <data name="Password"><value>密码:</value></data>
-  <data name="Domain"><value>域:</value></data>
-
-  <!-- Display -->
-  <data name="Fullscreen"><value>全屏</value></data>
-  <data name="Resolution"><value>分辨率:</value></data>
-  <data name="UseFullscreenNew"><value>新建连接默认使用全屏</value></data>
-
-  <!-- Buttons and boxes -->
-  <data name="New"><value>新建</value></data>
-  <data name="Delete"><value>删除</value></data>
-  <data name="Edit"><value>编辑</value></data>
-  <data name="Save"><value>保存</value></data>
-  <data name="Cancel"><value>取消</value></data>
-  <data name="Options"><value>选项</value></data>
-  <data name="Connect"><value>连接</value></data>
-  <data name="About"><value>关于</value></data>
-  <data name="OK"><value>确定</value></data>
-  <data name="KeepOpening"><value>连接后不关闭 RDP Portal</value></data>
-  <data name="Language"><value>语言:</value></data>
-  <data name="LanguageAuto"><value>自动</value></data>
-  <data name="LanguageEnglish"><value>English</value></data>
-  <data name="LanguageChinese"><value>简体中文</value></data>
-
-  <!-- About box -->
-  <data name="ByLouisLam"><value>作者 Louis Lam</value></data>
-  <data name="AboutVersionFormat"><value>RDP Portal v{0}</value></data>
-
-  <!-- Messages -->
-  <data name="NewProfile"><value>&lt;新建连接&gt;</value></data>
-  <data name="Confirm"><value>确认</value></data>
-  <data name="Error"><value>错误</value></data>
-  <data name="DeleteProfileConfirm"><value>确定要删除这个连接吗？</value></data>
-  <data name="InvalidConnection"><value>连接信息无效</value></data>
-  <data name="MstscFailedFormat"><value>无法启动远程桌面连接：{0}</value></data>
-  <data name="RestartRequired"><value>切换语言需要重启 RDP Portal。</value></data>
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Connection" xml:space="preserve">
+    <value>连接设置</value>
+  </data>
+  <data name="Computer" xml:space="preserve">
+    <value>计算机:</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>用户名:</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>密码:</value>
+  </data>
+  <data name="Domain" xml:space="preserve">
+    <value>域:</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="Resolution" xml:space="preserve">
+    <value>分辨率:</value>
+  </data>
+  <data name="UseFullscreenNew" xml:space="preserve">
+    <value>默认使用全屏</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="KeepOpening" xml:space="preserve">
+    <value>连接后不关闭 RDP Portal</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言:</value>
+  </data>
+  <data name="LanguageAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageChinese" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="ByLouisLam" xml:space="preserve">
+    <value>作者 Louis Lam</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>RDP Portal v{0}</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>&lt;新建连接&gt;</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="DeleteProfileConfirm" xml:space="preserve">
+    <value>确定要删除这个连接吗？</value>
+  </data>
+  <data name="InvalidConnection" xml:space="preserve">
+    <value>连接信息无效</value>
+  </data>
+  <data name="MstscFailedFormat" xml:space="preserve">
+    <value>无法启动远程桌面连接：{0}</value>
+  </data>
+  <data name="RestartRequired" xml:space="preserve">
+    <value>切换语言需要重启 RDP Portal。</value>
+  </data>
 </root>

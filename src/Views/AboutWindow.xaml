@@ -1,0 +1,41 @@
+<Window x:Class="RDP_Portal.AboutWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:portal="clr-namespace:RDP_Portal"
+		Title="{x:Static portal:Strings.About}"
+		Icon="pack://application:,,,/Resources/icon.ico"
+		SizeToContent="WidthAndHeight"
+		ResizeMode="NoResize"
+		ShowInTaskbar="False"
+		WindowStartupLocation="CenterOwner"
+		UseLayoutRounding="True"
+		FontFamily="Segoe UI"
+		FontSize="12">
+
+	<!-- The same 325 x 145 client area as the WinForms build. -->
+	<Grid Width="325" Height="145">
+		<Grid Margin="12">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="*" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+
+			<TextBlock x:Name="labelName" Grid.Row="0" Text="RDP Portal" />
+
+			<TextBlock Grid.Row="1" Text="{x:Static portal:Strings.ByLouisLam}" Margin="0,4,0,0" />
+
+			<!-- linkLabel1; .NET Core needs UseShellExecute = true to hand a URL to the browser -->
+			<TextBlock Grid.Row="2" Margin="0,20,0,0">
+				<Hyperlink NavigateUri="https://github.com/louislam/rdp-portal"
+						   RequestNavigate="linkLabel1_RequestNavigate">https://github.com/louislam/rdp-portal</Hyperlink>
+			</TextBlock>
+
+			<Button Grid.Row="4" Content="{x:Static portal:Strings.OK}"
+					Width="75" Height="23" HorizontalAlignment="Center"
+					IsDefault="True" Click="buttonOK_Click" />
+		</Grid>
+	</Grid>
+</Window>

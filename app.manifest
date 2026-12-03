@@ -19,4 +19,20 @@
             </requestedPrivileges>
         </security>
     </trustInfo>
+
+    <!--
+      WPF reads the DPI awareness from the manifest: PerMonitorV2 (Windows 10+)
+      with a PerMonitor/system fallback. The WinForms build set this with
+      Application.SetHighDpiMode() in Program.cs instead.
+
+      The namespace must be the http:// one, Windows ignores the settings under
+      any other namespace, which leaves the window in PerMonitor mode (and WPF
+      renders it at the wrong scale).
+    -->
+    <application xmlns="urn:schemas-microsoft-com:asm.v3">
+        <windowsSettings>
+            <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+            <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+        </windowsSettings>
+    </application>
 </assembly>

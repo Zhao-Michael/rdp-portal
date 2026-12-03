@@ -1,0 +1,292 @@
+<Window
+    x:Class="RDP_Portal.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:portal="clr-namespace:RDP_Portal"
+    Title="RDP Portal"
+    FontFamily="Segoe UI"
+    FontSize="12"
+    Icon="pack://application:,,,/Resources/icon.ico"
+    Loaded="MainWindow_Load"
+    ResizeMode="CanMinimize"
+    SizeToContent="WidthAndHeight"
+    UseLayoutRounding="True"
+    WindowStartupLocation="CenterScreen">
+
+    <!--  Compact layout; the WinForms build was 600 x 540.  -->
+    <Grid Width="485" Height="426">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  pictureBox1, SizeMode Zoom  -->
+        <Image
+            Grid.Row="0"
+            Height="74"
+            Source="pack://application:,,,/Resources/banner.png"
+            Stretch="UniformToFill" />
+
+        <!--  listBox + the connection editor  -->
+        <Grid Grid.Row="1" Margin="13,8,13,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ListBox
+                x:Name="listBox"
+                Grid.Column="0"
+                MouseDoubleClick="listBox_MouseDoubleClick"
+                SelectionChanged="listBox_SelectedValueChanged">
+                <ListBox.ItemContainerStyle>
+                    <!--  BasedOn keeps the default template (selection highlight).  -->
+                    <Style BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="4,4" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <!--  Replaces the owner-drawn ListBox: icon in front of the name.  -->
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Image
+                                Width="24"
+                                Height="24"
+                                VerticalAlignment="Center"
+                                Source="pack://application:,,,/Resources/icon.ico" />
+                            <TextBlock
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="{Binding Name}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Grid Grid.Column="1" Margin="12,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBox
+                    x:Name="textBoxName"
+                    Grid.Row="0"
+                    Height="24"
+                    VerticalContentAlignment="Center" />
+
+                <GroupBox
+                    Grid.Row="1"
+                    Margin="0,8,0,0"
+                    Padding="4,0"
+                    Header="{x:Static portal:Strings.Connection}">
+                    <Grid>
+                        <Grid.Resources>
+                            <Style TargetType="{x:Type TextBox}">
+                                <Setter Property="Height" Value="20" />
+                                <Setter Property="Margin" Value="0,5" />
+                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                            </Style>
+                        </Grid.Resources>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            Content="{x:Static portal:Strings.Computer}" />
+                        <TextBox
+                            x:Name="textBoxComputer"
+                            Grid.Row="0"
+                            Grid.Column="1" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            Content="{x:Static portal:Strings.UserName}" />
+                        <TextBox
+                            x:Name="textBoxUsername"
+                            Grid.Row="1"
+                            Grid.Column="1" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Content="{x:Static portal:Strings.Password}" />
+                        <!--  textBoxPassword.UseSystemPasswordChar  -->
+                        <PasswordBox
+                            x:Name="textBoxPassword"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Height="20"
+                            Margin="0,5" />
+
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            Content="{x:Static portal:Strings.Domain}" />
+                        <TextBox
+                            x:Name="textBoxDomain"
+                            Grid.Row="3"
+                            Grid.Column="1" />
+
+                        <CheckBox
+                            x:Name="checkBoxFullscreen"
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Margin="0,6"
+                            Checked="checkBoxFullscreen_CheckedChanged"
+                            Content="{x:Static portal:Strings.Fullscreen}"
+                            Unchecked="checkBoxFullscreen_CheckedChanged" />
+
+                        <Label
+                            x:Name="labelResolution"
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            Content="{x:Static portal:Strings.Resolution}" />
+                        <ComboBox
+                            x:Name="comboBoxResolution"
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            Margin="0,5" />
+                    </Grid>
+                </GroupBox>
+            </Grid>
+        </Grid>
+
+        <!--  buttonNew / buttonDelete / buttonEdit / buttonSave / buttonCancel / buttonOptions  -->
+        <Grid Grid.Row="2" Margin="13,0,13,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.Resources>
+                <Style TargetType="Button">
+                    <Setter Property="Width" Value="80" />
+                    <Setter Property="Height" Value="24" />
+                </Style>
+            </Grid.Resources>
+
+            <Button
+                x:Name="buttonNew"
+                Grid.Column="0"
+                Margin="0,0,8,0"
+                Click="buttonNew_Click"
+                Content="{x:Static portal:Strings.New}" />
+            <Button
+                x:Name="buttonDelete"
+                Grid.Column="1"
+                Margin="0,0,8,0"
+                Click="buttonDelete_Click"
+                Content="{x:Static portal:Strings.Delete}" />
+            <Button
+                x:Name="buttonEdit"
+                Grid.Column="2"
+                Margin="0,0,8,0"
+                Click="buttonEdit_Click"
+                Content="{x:Static portal:Strings.Edit}" />
+            <!--  buttonSave replaces buttonEdit while editing  -->
+            <Button
+                x:Name="buttonSave"
+                Grid.Column="2"
+                Margin="0,0,8,0"
+                Click="buttonSave_Click"
+                Content="{x:Static portal:Strings.Save}"
+                Visibility="Collapsed" />
+            <Button
+                x:Name="buttonCancel"
+                Grid.Column="3"
+                Click="buttonCancel_Click"
+                Content="{x:Static portal:Strings.Cancel}"
+                Visibility="Collapsed" />
+            <Button
+                x:Name="buttonOptions"
+                Grid.Column="5"
+                Click="buttonMoreOptions_Click"
+                Content="{x:Static portal:Strings.Options}" />
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="13,10,13,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <CheckBox
+                x:Name="checkBoxKeepOpening"
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Checked="checkBoxKeepOpening_CheckedChanged"
+                Content="{x:Static portal:Strings.KeepOpening}"
+                Unchecked="checkBoxKeepOpening_CheckedChanged" />
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button
+                    x:Name="buttonConnect"
+                    Width="121"
+                    Height="28"
+                    Click="buttonConnect_Click"
+                    Content="{x:Static portal:Strings.Connect}"
+                    FontWeight="Bold" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="13,8,13,13">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <CheckBox
+                    x:Name="checkBoxDefaultFullscreen"
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Checked="checkBoxDefaultFullscreen_CheckedChanged"
+                    Content="{x:Static portal:Strings.UseFullscreenNew}"
+                    Unchecked="checkBoxDefaultFullscreen_CheckedChanged" />
+                <Label
+                    Margin="20,0,0,0"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    Content="{x:Static portal:Strings.Language}" />
+                <ComboBox
+                    x:Name="comboBoxLanguage"
+                    Width="121"
+                    Margin="8,0,0,0"
+                    SelectionChanged="comboBoxLanguage_SelectionChanged" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

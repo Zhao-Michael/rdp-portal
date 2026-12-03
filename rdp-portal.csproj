@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
     <RootNamespace>RDP_Portal</RootNamespace>
     <AssemblyName>RDP-Portal</AssemblyName>
 
@@ -33,13 +33,14 @@
   </ItemGroup>
 
   <!--
-    The icon and banner are embedded as raw files and loaded by src/Resources.cs.
+    The icon and banner are WPF resources, referenced from XAML with
+    pack://application:,,,/Resources/<file>.
     (The old Properties/Resources.resx used ResXFileRef + BinaryFormatter-serialized
     icons, which the .NET resx pipeline cannot read.)
   -->
   <ItemGroup>
-    <EmbeddedResource Include="Resources\icon.ico" LogicalName="rdp_portal.Resources.icon.ico" />
-    <EmbeddedResource Include="Resources\banner.png" LogicalName="rdp_portal.Resources.banner.png" />
+    <Resource Include="Resources\icon.ico" />
+    <Resource Include="Resources\banner.png" />
   </ItemGroup>
 
   <!--

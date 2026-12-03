@@ -1,13 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
-using System.Windows.Forms;
+using System.Runtime.InteropServices;
 using Newtonsoft.Json;
 
 namespace RDP_Portal {
-    public class Profile {
+    public class Profile : INotifyPropertyChanged {
+
+        /**
+         * The ListBox item template binds to Name, so the "Save" button has to
+         * push the new name into the list.
+         */
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         /**
          * mstsc.exe "screen mode id" values
@@ -29,7 +35,13 @@ namespace RDP_Portal {
                 }
                 return _name;
             }
-            set => _name = value;
+            set {
+                if (_name == value) {
+                    return;
+                }
+                _name = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+            }
         }
 
         public string Filename { get; set; } = "";
@@ -164,21 +176,21 @@ namespace RDP_Portal {
                 result.Add("domain:s:" + Domain);
             }
 
-            Rectangle resolution = Screen.PrimaryScreen.Bounds;
+            var resolution = PrimaryScreenSize();
 
             if (fullscreen) {
                 // 0,3 = maximized, the client resolution is used by mstsc.exe
                 result.Add("screen mode id:i:" + ScreenModeFullscreen);
-                result.Add("winposstr:s:0,3,0,0," + resolution.Size.Width + "," + resolution.Size.Height);
+                result.Add("winposstr:s:0,3,0,0," + resolution.width + "," + resolution.height);
             } else {
                 // Reset the start position, centered on the primary screen
                 var xBuffer = 10;
                 var yBuffer = 25;
 
-                var left = resolution.Size.Width / 2 - width / 2 - xBuffer;
-                var top = resolution.Size.Height / 2 - height / 2 - yBuffer;
-                var right = resolution.Size.Width / 2 + width / 2 + xBuffer;
-                var bottom = resolution.Size.Height / 2 + height / 2 + yBuffer;
+                var left = resolution.width / 2 - width / 2 - xBuffer;
+                var top = resolution.height / 2 - height / 2 - yBuffer;
+                var right = resolution.width / 2 + width / 2 + xBuffer;
+                var bottom = resolution.height / 2 + height / 2 + yBuffer;
 
                 result.Add("screen mode id:i:" + ScreenModeWindow);
                 result.Add("desktopwidth:i:" + width);
@@ -204,8 +216,27 @@ namespace RDP_Portal {
             writer.Close();
         }
 
-        private static int ReadInt(string line, string prefix, int fallback) {
-            if (!line.StartsWith(prefix)) {
+        private const int SM_CXSCREEN = 0;
+        private const int SM_CYSCREEN = 1;
+
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int nIndex);
+
+        /**
+         * Size of the primary screen in physical pixels.
+         *
+         * mstsc.exe wants pixels, while the WPF SystemParameters.PrimaryScreenWidth
+         * reports device independent units, so ask user32 like the WinForms
+         * Screen.PrimaryScreen.Bounds used to.
+         */
+        private static (int width, int height) PrimaryScreenSize() {
+            var width = GetSystemMetrics(SM_CXSCREEN);
+            var height = GetSystemMetrics(SM_CYSCREEN);
+
+            return (width > 0 ? width : DefaultWidth, height > 0 ? height : DefaultHeight);
+        }
+
+        private static int ReadInt(string line, string prefix, int fallback) {            if (!line.StartsWith(prefix)) {
                 return fallback;
             }
 

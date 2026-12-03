@@ -4,6 +4,8 @@ A slightly smarter and simple Remote Desktop manager for Windows.
 
 <img src="assets/screenshot.png" width="600" />
 
+*(the screenshot is from the WinForms build; the UI is now WPF, same layout, Segoe UI font)*
+
 ## Why RDP Portal?
 
 By default, Remote Desktop Connection (mstsc.exe) is not possible to backup the saved passwords and the connection management is not good. 
@@ -54,8 +56,8 @@ https://github.com/louislam/rdp-portal/releases/latest
 
 ## Development
 
-- IDE: Rider, or Visual Studio 2022 17.14+
-- SDK: `.NET 10` (`net10.0-windows`, Windows Forms). `global.json` pins the SDK to 10.x on purpose:
+- IDE: Rider, or Visual Studio 2022 17.14+ (the XAML files open in the XAML designer)
+- SDK: `.NET 10` (`net10.0-windows`, WPF / `UseWPF`). `global.json` pins the SDK to 10.x on purpose:
   with the .NET 11 preview SDK the `GenerateBundle` task fails (MSB4018) while putting the
   `zh-CN` satellite assembly into the single-file app, so keep that file.
 - Build: `dotnet build`
@@ -80,7 +82,17 @@ dotnet publish -c Release -p:SelfContained=true -p:IncludeNativeLibrariesForSelf
 ## Migration notes (1.0.x .NET Framework → 1.1 .NET 10)
 
 - `config.json` and `rdp-files\` are read as-is, no conversion needed. On the first `Save`/`Connect`, each `.rdp` file is rewritten with the display settings of its profile.
-- The old `Properties/Resources.resx` stored the pictures as `ResXFileRef` and the form icons as `BinaryFormatter` payloads, which .NET cannot read. `Resources\icon.ico` and `Resources\banner.png` are now embedded as raw files and loaded by `src/Resources.cs`.
-- High DPI is set with `Application.SetHighDpiMode(PerMonitorV2)` (the WinForms SDK of .NET 10 strips `dpiAware` from `app.manifest`).
-- The default WinForms font of .NET (`Segoe UI 9pt`) would rescale the designer layout, so `Program.cs` keeps the old `Microsoft Sans Serif 8.25pt` and the window looks exactly like the 1.0.x build.
+- The old `Properties/Resources.resx` stored the pictures as `ResXFileRef` and the form icons as `BinaryFormatter` payloads, which .NET cannot read. `Resources\icon.ico` and `Resources\banner.png` are now plain files.
 - The assembly is no longer signed (`Costura.Fody` and the signing key are gone, `PublishSingleFile` replaces Costura).
+
+## Migration notes (WinForms UI → WPF UI)
+
+- `MainForm`/`About` (`.cs` + `.Designer.cs` + `.resx`) became `src/Views/MainWindow.xaml` and `src/Views/AboutWindow.xaml`. There is no `App.xaml`: `Program.cs` keeps the `Main()` entry point, because the language has to be applied before the first window is parsed.
+- Client areas: 485 x 426 for the main window (the WinForms build used 600 x 540), 325 x 145 for the About box, with `ResizeMode="CanMinimize"` (the old `MaximizeBox = false`).
+- The owner-drawn `ListBox` (`DrawItem`) is now a `ListBox.ItemTemplate` (icon + `{Binding Name}`). `Profile` implements `INotifyPropertyChanged` for `Name`, which replaces the `listBox.DisplayMember = null` refresh trick.
+- `UseSystemPasswordChar` became a `PasswordBox`; its `Password` is read/written from the code-behind, it is not a bindable property.
+- Texts are still `{x:Static Strings.X}`: they are resolved while the XAML is parsed, which is why `Strings.ApplyLanguage()` must run first.
+- High DPI: `dpiAware`/`dpiAwareness=PerMonitorV2` moved to `app.manifest` (the WinForms SDK of .NET 10 strips `dpiAware`, WPF reads it from the manifest). No `SetHighDpiMode()`/`SetDefaultFont()` call is needed anymore.
+- `Profile.PrepareRdpFile()` no longer uses `System.Windows.Forms.Screen.PrimaryScreen`: `mstsc.exe` wants **pixels**, and the WPF `SystemParameters` report device independent units, so the size of the primary screen now comes from `GetSystemMetrics`. `UseWindowsForms` is gone from the project file.
+- `Connect`/`Options` wait for `mstsc.exe` with `await WaitForExitAsync()`. The WinForms handler called `WaitForExit()`, which is not an option in WPF: blocking the dispatcher leaves the window unpainted (grey) while the remote desktop session runs.
+- The window is now painted by WPF, so a screenshot of the old build is only close in layout, not in look (Segoe UI, themed checkboxes).
