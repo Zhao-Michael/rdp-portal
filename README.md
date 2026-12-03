@@ -4,8 +4,6 @@ A slightly smarter and simple Remote Desktop manager for Windows.
 
 <img src="assets/screenshot.png" width="600" />
 
-*(the screenshot is from the WinForms build; the UI is now WPF, same layout, Segoe UI font)*
-
 ## Why RDP Portal?
 
 By default, Remote Desktop Connection (mstsc.exe) is not possible to backup the saved passwords and the connection management is not good. 
